@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Astro editorial frontmatter contract",
+  "description": "Portable authoring schema. Map to the installed Astro validator; cross-reference and publication checks still require project code.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "locale", "title", "description", "draft"],
+  "properties": {
+    "kind": {"enum": ["article", "guide", "tutorial", "glossary", "template", "feature"]},
+    "slug": {"type": "string", "minLength": 1},
+    "locale": {"type": "string", "pattern": "^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$"},
+    "title": {"type": "string", "minLength": 1},
+    "description": {"type": "string", "minLength": 1},
+    "draft": {"type": "boolean", "default": true},
+    "publishedAt": {"$ref": "#/$defs/date"},
+    "updatedAt": {"$ref": "#/$defs/date"},
+    "reviewedAt": {"$ref": "#/$defs/date"},
+    "authorId": {"type": "string", "minLength": 1},
+    "categoryId": {"type": "string", "minLength": 1},
+    "tags": {"$ref": "#/$defs/ids"},
+    "sourceIds": {"$ref": "#/$defs/ids"},
+    "claimIds": {"$ref": "#/$defs/ids"},
+    "relatedIds": {"$ref": "#/$defs/ids"},
+    "featureIds": {"$ref": "#/$defs/ids"},
+    "summary": {"type": "string", "minLength": 1},
+    "productVersion": {"type": "string", "minLength": 1},
+    "lastVerifiedVersion": {"type": "string", "minLength": 1},
+    "video": {"$ref": "#/$defs/video"},
+    "download": {"$ref": "#/$defs/download"},
+    "faq": {"type": "array", "items": {"$ref": "#/$defs/faq"}}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"kind": {"const": "guide"}, "draft": {"const": false}}, "required": ["kind", "draft"]},
+      "then": {
+        "required": ["productVersion", "lastVerifiedVersion", "reviewedAt"],
+        "anyOf": [
+          {"required": ["sourceIds"], "properties": {"sourceIds": {"minItems": 1}}},
+          {"required": ["claimIds"], "properties": {"claimIds": {"minItems": 1}}}
+        ]
+      }
+    },
+    {
+      "if": {"properties": {"kind": {"const": "tutorial"}, "draft": {"const": false}}, "required": ["kind", "draft"]},
+      "then": {"required": ["video"]}
+    }
+  ],
+  "$defs": {
+    "ids": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true, "default": []},
+    "date": {
+      "type": "string",
+      "anyOf": [
+        {"pattern": "^\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])$", "format": "date"},
+        {"pattern": "^\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])T(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|[+-](?:[01]\\d|2[0-3]):[0-5]\\d)$", "format": "date-time"}
+      ]
+    },
+    "href": {"type": "string", "pattern": "^(?:https://|/(?!/))", "minLength": 2},
+    "video": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["youtubeId", "title", "description"],
+      "properties": {
+        "youtubeId": {"type": "string", "pattern": "^[A-Za-z0-9_-]{11}$"},
+        "title": {"type": "string", "minLength": 1},
+        "description": {"type": "string", "minLength": 1},
+        "poster": {"type": "string", "pattern": "^/(?!/)"},
+        "transcript": {"type": "string", "minLength": 1},
+        "sourceIds": {"$ref": "#/$defs/ids"}
+      }
+    },
+    "download": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["href", "label", "format"],
+      "properties": {
+        "href": {"$ref": "#/$defs/href"},
+        "label": {"type": "string", "minLength": 1},
+        "format": {"type": "string", "minLength": 1},
+        "sizeBytes": {"type": "integer", "minimum": 0}
+      }
+    },
+    "faq": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["question", "answer"],
+      "properties": {
+        "question": {"type": "string", "minLength": 1},
+        "answer": {"type": "string", "minLength": 1},
+        "href": {"$ref": "#/$defs/href"},
+        "sourceIds": {"$ref": "#/$defs/ids"},
+        "claimIds": {"$ref": "#/$defs/ids"}
+      }
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "id": "example-comparison",
+  "pageId": "example-comparison-page",
+  "type": "comparison",
+  "status": "draft",
+  "title": null,
+  "summary": null,
+  "updatedAt": null,
+  "publisherProductId": "own-product",
+  "products": [
+    {
+      "id": "own-product",
+      "name": null,
+      "officialUrl": null
+    },
+    {
+      "id": "competitor",
+      "name": null,
+      "officialUrl": null
+    }
+  ],
+  "scenario": {
+    "id": "example-scenario",
+    "label": null,
+    "audience": null,
+    "requirements": [],
+    "quantities": {}
+  },
+  "methodology": {
+    "selectionBasis": null,
+    "verificationMethod": null,
+    "limitations": [
+      "Szkielet danych; nie nadaje się do publikacji."
+    ],
+    "lastReviewedAt": null
+  },
+  "criteria": [
+    {
+      "id": "example-capability",
+      "label": null,
+      "category": null,
+      "definition": null
+    }
+  ],
+  "rows": [
+    {
+      "criterionId": "example-capability",
+      "cells": [
+        {
+          "id": "own-capability",
+          "productId": "own-product",
+          "status": "unknown",
+          "value": null,
+          "explanation": null,
+          "sourceIds": [],
+          "claimIds": [],
+          "verifiedAt": null,
+          "plan": null,
+          "billingInterval": null,
+          "annualTotal": null,
+          "limits": [],
+          "caveats": []
+        },
+        {
+          "id": "competitor-capability",
+          "productId": "competitor",
+          "status": "unknown",
+          "value": null,
+          "explanation": null,
+          "sourceIds": [],
+          "claimIds": [],
+          "verifiedAt": null,
+          "plan": null,
+          "billingInterval": null,
+          "annualTotal": null,
+          "limits": [],
+          "caveats": []
+        }
+      ]
+    }
+  ],
+  "pricing": [
+    {
+      "id": "own-product-price",
+      "productId": "own-product",
+      "plan": null,
+      "currency": null,
+      "billingInterval": null,
+      "commitmentMonths": null,
+      "taxTreatment": "unknown",
+      "unitAmount": null,
+      "quantityUnit": null,
+      "includedQuantity": null,
+      "annualTotal": null,
+      "oneTimeFees": null,
+      "requiredAddOns": [],
+      "limits": [],
+      "sourceIds": [],
+      "claimIds": [],
+      "verifiedAt": null,
+      "notes": null
+    },
+    {
+      "id": "competitor-price",
+      "productId": "competitor",
+      "plan": null,
+      "currency": null,
+      "billingInterval": null,
+      "commitmentMonths": null,
+      "taxTreatment": "unknown",
+      "unitAmount": null,
+      "quantityUnit": null,
+      "includedQuantity": null,
+      "annualTotal": null,
+      "oneTimeFees": null,
+      "requiredAddOns": [],
+      "limits": [],
+      "sourceIds": [],
+      "claimIds": [],
+      "verifiedAt": null,
+      "notes": null
+    }
+  ],
+  "fit": [],
+  "faq": [
+    {
+      "id": "example-question",
+      "question": null,
+      "recordIds": [
+        "own-capability",
+        "competitor-capability"
+      ],
+      "claimIds": [],
+      "answer": null
+    }
+  ],
+  "relatedPageIds": []
+}

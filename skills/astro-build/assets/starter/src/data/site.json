@@ -1,0 +1,17 @@
+{
+  "name": "Twój produkt",
+  "url": "https://example.invalid",
+  "locale": "pl-PL",
+  "indexable": false,
+  "stage": "unknown",
+  "eyebrow": "Oprogramowanie dla klubów sportowych",
+  "headline": "Więcej czasu na sport. Mniej na organizację.",
+  "description": "Szkic strony produktu. Uzupełnij ofertę i dowody z briefu przed publikacją.",
+  "audience": "Właściciele klubów sportowych",
+  "primaryCta": { "label": "Poznaj zakres", "href": "#funkcje" },
+  "secondaryCta": null,
+  "features": [],
+  "faq": [],
+  "video": null,
+  "ogImage": null
+}

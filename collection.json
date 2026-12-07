@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "name": "fabrico-astro-collections",
+  "version": "1.0.0",
+  "repository": "ChrisCollinDev/fabrico-astro-collections",
+  "defaultRef": "main",
+  "skills": [
+    {
+      "name": "astro-marketing-site",
+      "path": "skills/astro-marketing-site",
+      "description": "Build or improve polished Astro marketing websites for apps and SaaS products from a short brief. Use for landing pages, product sites, feature pages, pricing, comparison hubs, blogs, knowledge bases, tutorials, and connected acquisition content. Orchestrate strategy, original visual design, evidence-backed content, implementation, and browser QA using the companion Astro skills; support Polish requests such as \"stwórz landing page aplikacji klubu sportowego\". Do not use for building the authenticated application backend itself."
+    },
+    {
+      "name": "astro-site-strategy",
+      "path": "skills/astro-site-strategy",
+      "description": "Plan the audience, positioning, conversion path, evidence, scope and information architecture of an Astro marketing website. Use for a short product brief, landing page, SaaS product site, feature pages, knowledge base, blog, comparisons or expansion of an existing website. Produces a reusable site-plan contract and prioritizes appropriate modules inspired by PostPlanify, Photo AI and wFirma without copying their claims or creating empty content farms."
+    },
+    {
+      "name": "astro-visual-design",
+      "path": "skills/astro-visual-design",
+      "description": "Design and refine the visual system of an Astro marketing site: typography, tokens, homepage composition, product demonstrations, responsive navigation, editorial layouts, knowledge bases, pricing and comparison tables. Use when a site needs professional visual quality, coherent page families or adaptation of SaaS reference patterns. Preserve an established brand; create an original direction when none is supplied."
+    },
+    {
+      "name": "astro-editorial",
+      "path": "skills/astro-editorial",
+      "description": "Build and improve Astro blogs, knowledge bases, help centers, articles, FAQs, tutorials, video libraries, glossaries and downloadable resource pages. Use for a SaaS content section, article layout, working table of contents or search, or feature pages linked to guides; follows observed PostPlanify and wFirma patterns. Polish output by default unless the project brief specifies another language."
+    },
+    {
+      "name": "astro-comparisons",
+      "path": "skills/astro-comparisons",
+      "description": "Create or improve Astro comparison hubs, product-versus-product pages, alternative lists and migration decision pages using source-backed feature and pricing data. Use for competitor comparisons, alternatives, comparison tables, cost scenarios and related FAQ. Applies patterns observed in Photo AI and PostPlanify while requiring explicit evidence, billing conditions, unknown states, fair trade-offs and accessible mobile presentation."
+    },
+    {
+      "name": "astro-build",
+      "path": "skills/astro-build",
+      "description": "Build or extend real Astro marketing sites for software products from a short product brief. Use for Astro landing pages, feature pages, blog and knowledge-base layouts, reusable components, content collections, accessible interactions, SEO plumbing and production builds. Works alone or as the implementation stage of astro-marketing-site; does not replace an existing framework or build the SaaS backend."
+    },
+    {
+      "name": "astro-site-qa",
+      "path": "skills/astro-site-qa",
+      "description": "Audit and repair an Astro marketing website before delivery: generated routes, metadata, internal links and anchors, draft leakage, factual consistency, responsive visual quality, keyboard access, forms, search, video, pricing and comparisons. Use after building or changing a landing page, blog, knowledge base or product site, or when asked to review site quality. Produce a truthful QA report and distinguish static checks from browser and field evidence."
+    }
+  ]
+}

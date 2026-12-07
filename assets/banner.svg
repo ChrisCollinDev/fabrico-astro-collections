@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="420" viewBox="0 0 1440 420" role="img" aria-labelledby="title desc">
+  <title id="title">Fabrico Astro Collections</title>
+  <desc id="desc">Seven portable skills for Astro product websites, Codex and Claude Code.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0c142b"/><stop offset="1" stop-color="#142856"/></linearGradient>
+    <linearGradient id="accent" x2="1"><stop stop-color="#7ee8d5"/><stop offset="1" stop-color="#82baff"/></linearGradient>
+  </defs>
+  <rect width="1440" height="420" rx="24" fill="url(#bg)"/>
+  <path d="M1010 0v420M1180 0v420M1350 0v420M900 110h540M900 280h540" stroke="#aecaff" opacity=".08"/>
+  <rect x="64" y="58" width="182" height="30" rx="15" fill="#7ee8d5" fill-opacity=".12"/>
+  <text x="80" y="79" fill="#9feee1" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2">AI FABRICO</text>
+  <text x="64" y="167" fill="#f6f9ff" font-family="Arial,sans-serif" font-size="59" font-weight="700" letter-spacing="-2">Astro Collections</text>
+  <text x="66" y="220" fill="#b8c9e5" font-family="Arial,sans-serif" font-size="25">From product brief to a coherent website.</text>
+  <text x="66" y="270" fill="#9feee1" font-family="Arial,sans-serif" font-size="18">7 skills · Codex + Claude Code · Astro</text>
+  <rect x="64" y="318" width="667" height="46" rx="10" fill="#050c1a" fill-opacity=".65" stroke="#294269"/>
+  <text x="84" y="347" fill="#e6efff" font-family="monospace" font-size="18">$astro-marketing-site  /astro-marketing-site</text>
+  <rect x="925" y="62" width="432" height="293" rx="16" fill="#101d36" stroke="#3c5780"/>
+  <path d="M925 102h432" stroke="#3c5780"/>
+  <circle cx="948" cy="82" r="4" fill="#7ee8d5"/><circle cx="964" cy="82" r="4" fill="#82baff"/><circle cx="980" cy="82" r="4" fill="#5b7092"/>
+  <rect x="951" y="131" width="181" height="13" rx="5" fill="url(#accent)"/>
+  <rect x="951" y="155" width="230" height="10" rx="4" fill="#dce7fa"/>
+  <rect x="951" y="178" width="191" height="7" rx="3" fill="#536b90"/>
+  <rect x="951" y="194" width="160" height="7" rx="3" fill="#536b90"/>
+  <rect x="951" y="218" width="101" height="28" rx="7" fill="#7ee8d5"/>
+  <rect x="1210" y="132" width="118" height="113" rx="12" fill="#1c3559"/>
+  <path d="m1229 216 21-28 23 10 33-45" fill="none" stroke="#82baff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="951" y="274" width="112" height="54" rx="8" fill="#1c3559"/>
+  <rect x="1084" y="274" width="112" height="54" rx="8" fill="#1c3559"/>
+  <rect x="1217" y="274" width="112" height="54" rx="8" fill="#1c3559"/>
+</svg>

@@ -1,0 +1,45 @@
+name: Prepare draft release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Check tag matches collection version
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          version = json.loads(Path("collection.json").read_text())["version"]
+          expected = "v" + version
+          if os.environ["GITHUB_REF_NAME"] != expected:
+              raise SystemExit("Release tag must match collection.json: " + expected)
+          PY
+      - name: Create ZIP and SHA-256
+        run: python3 scripts/package_release.py --output release
+      - name: Create draft GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" release/*.zip release/*.sha256 \
+            --verify-tag --draft --generate-notes \
+            --title "Fabrico Astro Collections $GITHUB_REF_NAME"

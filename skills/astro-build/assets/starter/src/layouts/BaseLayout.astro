@@ -1,0 +1,38 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../lib/site';
+import { jsonLd } from '../lib/content';
+import '../styles/global.css';
+interface Props { title: string; description?: string; noindex?: boolean; schema?: unknown[]; type?: 'website' | 'article'; }
+const { title, description = site.description, noindex = false, schema = [], type = 'website' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const pageTitle = title === site.name ? title : `${title} · ${site.name}`;
+const robots = noindex || !site.indexable ? 'noindex, nofollow' : 'index, follow';
+---
+<!doctype html>
+<html lang={site.locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <meta name="theme-color" content="#143d31" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={site.locale.replace('-', '_')} />
+    <meta name="twitter:card" content={site.ogImage ? 'summary_large_image' : 'summary'} />
+    {site.ogImage && <meta property="og:image" content={new URL(site.ogImage, site.url).href} />}
+    {schema.length > 0 && <script is:inline type="application/ld+json" set:html={jsonLd(schema)} />}
+  </head>
+  <body>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+  </body>
+</html>

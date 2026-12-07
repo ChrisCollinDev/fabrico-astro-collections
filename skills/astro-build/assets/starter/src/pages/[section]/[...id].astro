@@ -1,0 +1,21 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { isPublicContent } from '../../lib/content';
+import { site } from '../../lib/site';
+export async function getStaticPaths() {
+  const blog = await getCollection('blog', ({ data }) => isPublicContent(data) && data.locale === site.locale);
+  const help = await getCollection('help', ({ data }) => isPublicContent(data) && data.locale === site.locale);
+  return [...blog.map(entry => ({ params: { section: 'blog', id: entry.id }, props: { entry } })),
+    ...help.map(entry => ({ params: { section: 'help', id: entry.id }, props: { entry } }))];
+}
+interface Props { entry: CollectionEntry<'blog'> | CollectionEntry<'help'>; }
+const { entry } = Astro.props;
+const section = entry.collection;
+const { Content, headings } = await render(entry);
+const peers = await getCollection(section, ({ data }) => isPublicContent(data) && data.locale === site.locale);
+const related = entry.data.relatedIds.map(id => peers.find(peer => peer.id === id && peer.id !== entry.id))
+  .filter((peer): peer is NonNullable<typeof peer> => Boolean(peer)).slice(0, 3);
+---
+<ArticleLayout entry={entry} section={section} headings={headings} related={related}><Content /></ArticleLayout>

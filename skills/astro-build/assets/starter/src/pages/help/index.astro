@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ResourceIndex from '../../components/ResourceIndex.astro';
+import { isPublicContent } from '../../lib/content';
+import { ui, site } from '../../lib/site';
+const entries = (await getCollection('help', ({ data }) => isPublicContent(data) && data.locale === site.locale))
+  .sort((a, b) => a.data.title.localeCompare(b.data.title, site.locale));
+---
+<BaseLayout title={ui.help} description={ui.help}>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">{ui.home}</a></li><li aria-current="page">{ui.help}</li></ol></nav>
+    <header class="page-heading"><p class="eyebrow">{site.name}</p><h1>{ui.help}</h1></header>
+    <ResourceIndex entries={entries} section="help" />
+  </div>
+</BaseLayout>

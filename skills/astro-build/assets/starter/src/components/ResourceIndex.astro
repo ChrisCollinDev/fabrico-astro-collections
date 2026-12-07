@@ -1,0 +1,46 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { site, ui } from '../lib/site';
+import { dateLabel } from '../lib/content';
+interface Props { entries: (CollectionEntry<'blog'> | CollectionEntry<'help'>)[]; section: 'blog' | 'help'; }
+const { entries, section } = Astro.props;
+---
+<resource-list>
+  {entries.length > 0 && <div class="resource-search" hidden>
+    <label for={`search-${section}`}>{ui.search}</label>
+    <input type="search" id={`search-${section}`} autocomplete="off" aria-controls={`resources-${section}`} />
+  </div>}
+  {entries.length === 0 ? <p class="empty-state">{ui.empty}</p> : <>
+    <p class="empty-state search-empty" role="status" aria-live="polite" hidden>{ui.noResults}</p>
+    <div class="resource-grid" id={`resources-${section}`}>
+      {entries.map(entry => <article class="resource-card" data-search={`${entry.data.title} ${entry.data.description} ${entry.data.tags.join(' ')} ${entry.body || ''}`}>
+        {entry.data.publishedAt && <time datetime={entry.data.publishedAt.toISOString()}>{dateLabel(entry.data.publishedAt, site.locale)}</time>}
+        <h2><a href={`/${section}/${entry.id}/`}>{entry.data.title}</a></h2><p>{entry.data.description}</p>
+        <a class="text-link" href={`/${section}/${entry.id}/`} aria-label={`${ui.read}: ${entry.data.title}`}>{ui.read} <span aria-hidden="true">→</span></a>
+      </article>)}
+    </div>
+  </>}
+</resource-list>
+<script>
+  class ResourceList extends HTMLElement {
+    connectedCallback() {
+      const field = this.querySelector<HTMLElement>('.resource-search');
+      const input = this.querySelector<HTMLInputElement>('input');
+      const cards = [...this.querySelectorAll<HTMLElement>('[data-search]')];
+      const empty = this.querySelector<HTMLElement>('.search-empty');
+      if (!field || !input || !empty) return;
+      field.hidden = false;
+      const normalize = (value: string) => value.normalize('NFKD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase();
+      input.addEventListener('input', () => {
+        const query = normalize(input.value.trim());
+        let count = 0;
+        cards.forEach(card => {
+          card.hidden = !normalize(card.dataset.search || '').includes(query);
+          if (!card.hidden) count++;
+        });
+        empty.hidden = count > 0;
+      });
+    }
+  }
+  if (!customElements.get('resource-list')) customElements.define('resource-list', ResourceList);
+</script>

@@ -1,0 +1,5 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ui } from '../lib/site';
+---
+<BaseLayout title="404" description={ui.notFound} noindex><section class="container section"><p class="eyebrow">404</p><h1>{ui.notFound}</h1><p style="margin-top: 2rem"><a class="button" href="/">{ui.back}</a></p></section></BaseLayout>

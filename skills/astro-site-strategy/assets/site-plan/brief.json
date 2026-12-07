@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "name": null,
+  "locale": "pl-PL",
+  "audience": [],
+  "problem": null,
+  "primaryCta": {
+    "label": null,
+    "href": null
+  },
+  "features": [],
+  "knownFacts": [],
+  "unknowns": [],
+  "stage": "unknown",
+  "scope": "landing",
+  "positioning": {
+    "oneLiner": null,
+    "category": null,
+    "differentiators": []
+  }
+}

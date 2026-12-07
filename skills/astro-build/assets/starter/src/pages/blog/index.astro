@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ResourceIndex from '../../components/ResourceIndex.astro';
+import { isPublicContent } from '../../lib/content';
+import { ui, site } from '../../lib/site';
+const entries = (await getCollection('blog', ({ data }) => isPublicContent(data) && data.locale === site.locale))
+  .sort((a, b) => (b.data.publishedAt?.getTime() || 0) - (a.data.publishedAt?.getTime() || 0));
+---
+<BaseLayout title={ui.blog} description={ui.blog}>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">{ui.home}</a></li><li aria-current="page">{ui.blog}</li></ol></nav>
+    <header class="page-heading"><p class="eyebrow">{site.name}</p><h1>{ui.blog}</h1></header>
+    <ResourceIndex entries={entries} section="blog" />
+  </div>
+</BaseLayout>

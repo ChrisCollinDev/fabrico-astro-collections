@@ -1,0 +1,13 @@
+interface:
+  display_name: Astro — implementacja
+  short_description: Implementuj szybkie serwisy Astro z kolekcjami.
+  default_prompt: Użyj $astro-build do przygotowania serwisu mojej aplikacji w Astro.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

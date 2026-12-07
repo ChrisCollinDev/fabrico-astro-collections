@@ -1,0 +1,14 @@
+interface:
+  display_name: Astro — cały serwis
+  short_description: Twórz spójne serwisy produktowe od briefu do QA.
+  default_prompt: Użyj $astro-marketing-site, aby zbudować jakościowy serwis mojej
+    aplikacji w Astro na podstawie dokumentacji projektu.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

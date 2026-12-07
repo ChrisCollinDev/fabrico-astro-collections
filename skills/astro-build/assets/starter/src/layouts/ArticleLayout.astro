@@ -1,0 +1,71 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { MarkdownHeading } from 'astro';
+import BaseLayout from './BaseLayout.astro';
+import YouTube from '../components/YouTube.astro';
+import CTA from '../components/CTA.astro';
+import { dateLabel, readingMinutes } from '../lib/content';
+import { resolvePublicSources } from '../lib/evidence';
+import { site, ui, safeHref } from '../lib/site';
+import authorData from '../data/authors.json';
+type Entry = CollectionEntry<'blog'> | CollectionEntry<'help'>;
+interface Props { entry: Entry; section: 'blog' | 'help'; headings: MarkdownHeading[]; related: Entry[]; }
+const { entry, section, headings, related } = Astro.props;
+const { data } = entry;
+const sources = resolvePublicSources(
+  [...data.sourceIds, ...(data.video?.sourceIds || []), ...data.faq.flatMap(item => item.sourceIds)],
+  [...data.claimIds, ...data.faq.flatMap(item => item.claimIds)],
+);
+const author = (authorData as { id: string; name: string; bio?: string }[]).find(item => item.id === data.authorId);
+const toc = headings.filter(h => h.depth === 2 || h.depth === 3);
+const sectionLabel = section === 'blog' ? ui.blog : ui.help;
+const canonical = new URL(`/${section}/${entry.id}/`, site.url).href;
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: ui.home, item: site.url },
+    { '@type': 'ListItem', position: 2, name: sectionLabel, item: new URL(`/${section}/`, site.url).href },
+    { '@type': 'ListItem', position: 3, name: data.title, item: canonical },
+  ] },
+  { '@context': 'https://schema.org', '@type': 'Article', headline: data.title, description: data.description,
+    mainEntityOfPage: canonical, inLanguage: data.locale,
+    ...(data.publishedAt ? { datePublished: data.publishedAt.toISOString() } : {}),
+    ...(data.updatedAt ? { dateModified: data.updatedAt.toISOString() } : {}),
+    ...(author ? { author: { '@type': 'Person', name: author.name } } : {}),
+  },
+];
+---
+<BaseLayout title={data.title} description={data.description} type="article" schema={schema}>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol>
+      <li><a href="/">{ui.home}</a></li><li><a href={`/${section}/`}>{sectionLabel}</a></li><li aria-current="page">{data.title}</li>
+    </ol></nav>
+    <header class="article-header">
+      <p class="eyebrow">{ui[data.kind]}</p><h1>{data.title}</h1><p class="lead">{data.description}</p>
+      <div class="article-meta">
+        {author && <span>{author.name}</span>}
+        {data.publishedAt && <span>{ui.published}: <time datetime={data.publishedAt.toISOString()}>{dateLabel(data.publishedAt, data.locale)}</time></span>}
+        {data.updatedAt && <span>{ui.updated}: <time datetime={data.updatedAt.toISOString()}>{dateLabel(data.updatedAt, data.locale)}</time></span>}
+        <span>{readingMinutes(entry.body)} {ui.minute}</span>
+        {data.kind === 'guide' && data.lastVerifiedVersion && <span>{ui.version}: {data.lastVerifiedVersion}</span>}
+      </div>
+    </header>
+    <div class="article-layout">
+      <article class="prose">
+        {data.summary && <p class="article-summary">{data.summary}</p>}
+        {data.video && <YouTube {...data.video} />}
+        <slot />
+        {data.download && <p><a class="button" href={safeHref(data.download.href)} download>{data.download.label} <span>({data.download.format}{data.download.sizeBytes !== undefined ? ` · ${data.download.sizeBytes} B` : ''})</span></a></p>}
+        {data.faq.length > 0 && <section class="faq-list"><h2>{ui.faq}</h2>{data.faq.map(item => <details><summary>{item.question}<span aria-hidden="true">＋</span></summary><p>{item.answer}{item.href && <> <a href={safeHref(item.href)}>{ui.read} →</a></>}</p></details>)}</section>}
+        {sources.length > 0 && <section class="source-list"><h2>{ui.sources}</h2><ul>{sources.map(source => <li><a href={safeHref(source.url)} rel="noopener noreferrer" target="_blank">{source.label} ↗</a></li>)}</ul></section>}
+        {author && <aside class="author-box"><strong>{author.name}</strong>{author.bio && <p>{author.bio}</p>}</aside>}
+      </article>
+      {toc.length > 0 && <aside class="article-toc"><nav aria-label={ui.toc}><h2>{ui.toc}</h2><ol>
+        {toc.map(heading => <li class:list={{ 'toc-sub': heading.depth === 3 }}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}
+      </ol></nav></aside>}
+    </div>
+    {related.length > 0 && <section aria-labelledby="related-heading"><h2 id="related-heading">{ui.related}</h2><div class="resource-grid" style="margin-top: 1.5rem">
+      {related.map(item => <article class="resource-card"><h3><a href={`/${section}/${item.id}/`}>{item.data.title}</a></h3><p>{item.data.description}</p></article>)}
+    </div></section>}
+  </div>
+  <CTA />
+</BaseLayout>

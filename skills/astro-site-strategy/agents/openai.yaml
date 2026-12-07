@@ -1,0 +1,14 @@
+interface:
+  display_name: Astro — strategia i struktura
+  short_description: Zaplanuj odbiorców, treści, podstrony i konwersję.
+  default_prompt: Użyj $astro-site-strategy, aby z krótkiego opisu produktu zaplanować
+    spójny serwis w Astro.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

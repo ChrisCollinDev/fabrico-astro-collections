@@ -1,0 +1,8 @@
+---
+import { site, ui, safeHref } from '../lib/site';
+const href = site.primaryCta.href.startsWith('#') ? `/${site.primaryCta.href}` : safeHref(site.primaryCta.href);
+---
+<section class="container cta-section" aria-labelledby="cta-heading">
+  <div><p class="eyebrow">{site.name}</p><h2 id="cta-heading">{ui.ctaTitle}</h2><p>{ui.ctaText}</p></div>
+  <a class="button button-light" href={href}>{site.primaryCta.label}<span aria-hidden="true">↗</span></a>
+</section>

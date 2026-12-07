@@ -1,0 +1,28 @@
+---
+import { site, ui, safeHref } from '../lib/site';
+const links = [{ href: '/#funkcje', label: ui.features }, { href: '/blog/', label: ui.blog }, { href: '/help/', label: ui.help }];
+const action = site.primaryCta.href.startsWith('#') ? `/${site.primaryCta.href}` : safeHref(site.primaryCta.href);
+---
+<a class="skip-link" href="#main">{ui.skip}</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="wordmark" href="/" aria-label={`${site.name} — ${ui.home}`}><span class="brand-mark" aria-hidden="true"></span>{site.name}</a>
+    <nav class="desktop-nav" aria-label={ui.menu}>
+      <ul>{links.map(link => <li><a href={link.href}>{link.label}</a></li>)}</ul>
+    </nav>
+    <a class="button button-small desktop-cta" href={action}>{site.primaryCta.label}<span aria-hidden="true">↗</span></a>
+    <details class="mobile-menu">
+      <summary>{ui.menu}<span aria-hidden="true">＋</span></summary>
+      <nav aria-label={`${ui.menu} mobile`}><ul>
+        {links.map(link => <li><a href={link.href}>{link.label}</a></li>)}
+        <li><a href={action}>{site.primaryCta.label} ↗</a></li>
+      </ul></nav>
+    </details>
+  </div>
+</header>
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('.mobile-menu').forEach(menu => {
+    menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { menu.open = false; }));
+    menu.addEventListener('keydown', event => { if (event.key === 'Escape') { menu.open = false; menu.querySelector('summary')?.focus(); } });
+  });
+</script>

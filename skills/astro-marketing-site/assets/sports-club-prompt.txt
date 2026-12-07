@@ -1,0 +1,7 @@
+Użyj astro-marketing-site. Stwórz w Astro prototyp strony produktowej aplikacji KlubFlow dla właścicieli klubów sportowych, po polsku. To fikcyjny brief demonstracyjny, nie opis istniejącego produktu.
+
+W tym prototypie modelujemy: grafik zajęć, zapisy, obecności i karnety. Przedstaw je jako projektowane możliwości. Główna akcja: zobaczenie działającego lokalnego demo procesu zapisu; nie ma backendu, cennika, klientów ani zweryfikowanych wyników.
+
+W zakresie: homepage, szablon funkcji, szablon artykułu ze spisem treści, baza pomocy z działającym filtrowaniem, FAQ i roboczy model porównania. Artykuł o ogólnym planowaniu grafiku może być publicznym przykładem; instrukcje nieistniejącej aplikacji oraz porównania pozostają draft. Nie dodawaj fikcyjnego filmu YouTube.
+
+Wybierz sam oryginalną identyfikację odpowiednią dla narzędzia operacyjnego: wysoka czytelność, konkretny UI produktu, wyraźny CTA, dobre mobile. Zbuduj stronę i sprawdź działanie oraz linki. Nie publikuj jej w internecie.

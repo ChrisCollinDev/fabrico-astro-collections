@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+node_modules/
+.astro/
+dist/
+release/
+*.log
+.agents/
+.claude/

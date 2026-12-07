@@ -1,0 +1,37 @@
+---
+import { ui } from '../lib/site';
+interface Props { youtubeId: string; title: string; description?: string; poster?: string; transcript?: string; }
+const { youtubeId, title, description, poster, transcript } = Astro.props;
+if (!/^[A-Za-z0-9_-]{11}$/u.test(youtubeId)) throw new Error('Use a verified YouTube video ID.');
+if (poster && (!poster.startsWith('/') || poster.startsWith('//') || poster.includes('\\'))) throw new Error('Video poster must be a local absolute asset path.');
+const watch = `https://www.youtube.com/watch?v=${youtubeId}`;
+---
+<figure class="video-block">
+  <lite-video data-video-id={youtubeId} data-video-title={title}>
+    <button class="video-trigger" type="button" aria-label={`${ui.play}: ${title}`}>
+      {poster && <img src={poster} alt="" width="1280" height="720" loading="lazy" decoding="async" />}
+      <span class="video-play" aria-hidden="true">▶</span><span>{title}</span>
+    </button>
+  </lite-video>
+  <figcaption>{description && <p>{description}</p>}<a href={watch} rel="noopener noreferrer" target="_blank">{ui.onYoutube} ↗</a></figcaption>
+  {transcript && <details><summary>Transcript</summary><p>{transcript}</p></details>}
+</figure>
+<script>
+  class LiteVideo extends HTMLElement {
+    connectedCallback() {
+      this.querySelector('button')?.addEventListener('click', () => {
+        const id = this.dataset.videoId;
+        if (!id || !/^[A-Za-z0-9_-]{11}$/u.test(id)) return;
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+        iframe.title = this.dataset.videoTitle || 'YouTube';
+        iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+        iframe.allowFullscreen = true;
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        this.replaceChildren(iframe);
+        iframe.focus();
+      }, { once: true });
+    }
+  }
+  if (!customElements.get('lite-video')) customElements.define('lite-video', LiteVideo);
+</script>

@@ -1,0 +1,12 @@
+---
+import { site, ui } from '../lib/site';
+---
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><a class="wordmark" href="/">{site.name}</a><p>{ui.footer}</p></div>
+    <nav aria-label="Footer"><ul>
+      <li><a href="/#funkcje">{ui.features}</a></li><li><a href="/blog/">{ui.blog}</a></li><li><a href="/help/">{ui.help}</a></li>
+    </ul></nav>
+  </div>
+  <div class="container footer-bottom"><span>© {new Date().getUTCFullYear()} {site.name}</span>{!site.indexable && <span>{ui.prototype}</span>}</div>
+</footer>

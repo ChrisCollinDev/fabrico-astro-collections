@@ -1,0 +1,14 @@
+interface:
+  display_name: Astro — porównania
+  short_description: Twórz uczciwe porównania, alternatywy i FAQ.
+  default_prompt: Użyj $astro-comparisons, aby zbudować w Astro porównania produktu
+    oparte na sprawdzonych danych.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

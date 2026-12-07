@@ -1,0 +1,7 @@
+---
+import { publicFaq, ui } from '../lib/site';
+---
+{publicFaq.length > 0 && <section class="container section faq-section" aria-labelledby="faq-heading">
+  <div><p class="eyebrow">FAQ</p><h2 id="faq-heading">{ui.faq}</h2></div>
+  <div class="faq-list">{publicFaq.map(item => <details><summary>{item.question}<span aria-hidden="true">＋</span></summary><p>{item.answer}</p></details>)}</div>
+</section>}

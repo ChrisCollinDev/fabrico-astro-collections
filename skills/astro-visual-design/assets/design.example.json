@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "direction": "Calm product-led operational interface — example only",
+  "audienceReason": "Make a busy operator's workflow easy to understand",
+  "referencePatterns": ["product-demo-hero", "task-oriented-help", "evidence-based-comparison"],
+  "tokens": {
+    "fontBody": "system-ui",
+    "fontDisplay": "system-ui",
+    "colors": {"surface":"#fbfaf7","text":"#17251e","muted":"#526158","accent":"#246347","accentContrast":"#ffffff","border":"#d5ded7","focus":"#165ec7"},
+    "containerRem": 76,
+    "readingCh": 68,
+    "spacingRem": [0.25,0.5,0.75,1,1.5,2,3,4,6],
+    "radiusRem": [0.375,0.875,1.5]
+  },
+  "layouts": {
+    "marketing":"Wide product storytelling with varied compositions",
+    "article":"Readable column, derived TOC, sources and contextual next step",
+    "docs":"Task navigation and sequential instructions",
+    "comparison":"Scoped table with explanatory evidence and fit by use case"
+  },
+  "pages": [{"path":"/","sectionSequence":["hero","workflow","features","faq","action"],"heroVariant":"split-product","visualAsset":{"kind":"illustrative-ui","status":"planned","source":null}}],
+  "responsiveness": {"inspectionWidths":[360,390,768,1280,1440],"articleToc":"disclosure-on-small-screens","comparison":"labelled-scroll-region","navigation":"disclosure-with-keyboard-support"},
+  "assetPolicy": "Use real authorized assets or clearly illustrative original visuals",
+  "validation": {"contrast":"not-run","screenshots":"not-run","keyboard":"not-run"}
+}

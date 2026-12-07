@@ -1,0 +1,14 @@
+interface:
+  display_name: Astro — blog i baza wiedzy
+  short_description: Buduj artykuły, pomoc, FAQ i tutoriale w Astro.
+  default_prompt: Użyj $astro-editorial, aby zbudować blog i bazę wiedzy mojej aplikacji
+    w Astro z działającym spisem treści i wyszukiwaniem.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
